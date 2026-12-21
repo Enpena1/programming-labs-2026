@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(task1 C)
+set(CMAKE_C_STANDARD 17)
+add_executable(app main.c functions.c)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(DEP REQUIRED IMPORTED_TARGET gsl)
+target_link_libraries(app PRIVATE PkgConfig::DEP)
+target_link_libraries(app PRIVATE m)
